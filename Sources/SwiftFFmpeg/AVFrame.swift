@@ -344,6 +344,16 @@ extension AVFrame {
     set { native.pointee.flags = newValue.rawValue }
   }
 
+  /// Decode error flags of the frame, a combination of `FF_DECODE_ERROR_*`.
+  ///
+  /// Non-zero when the decoder produced a picture but had to conceal damage in it, typically
+  /// because packets of the coded frame were lost. The h264 decoder reports concealed slices here
+  /// without also setting `Flag.corrupt`, so this is the field to read when deciding whether a
+  /// picture is intact.
+  public var decodeErrorFlags: Int32 {
+    native.pointee.decode_error_flags
+  }
+
   /// The picture type of the frame.
   public var pictureType: AVPictureType {
     get { AVPictureType(native: native.pointee.pict_type) }
